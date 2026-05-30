@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>从代码到实物 · 我的学习记录</title>
+    <title>从代码到实物 · 李虹汶的学习记录</title>
     <style>
         * {
             margin: 0;
@@ -23,6 +23,7 @@
             border-radius: 30px;
             padding: 30px 25px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden; /* 关键修复：防止内容溢出容器 */
         }
         .header {
             text-align: center;
@@ -42,27 +43,40 @@
         }
         .section {
             margin-bottom: 50px;
+            width: 100%; /* 确保section占满容器宽度 */
         }
         .section h2 {
             font-size: 2rem;
             border-left: 8px solid #b097c7;
             padding-left: 20px;
             margin-bottom: 25px;
+            width: 100%; /* 确保标题不溢出 */
         }
         .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
+            width: 100%; /* 确保卡片网格不溢出 */
         }
         .card {
             background: #fafafa;
             border-radius: 24px;
             padding: 20px;
             border: 1px solid #eee;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
         }
         .card h3 {
             margin-bottom: 15px;
             color: #342b3d;
+        }
+        .card img {
+            max-width: 100%; /* 关键修复：确保卡片内图片不溢出 */
+            height: auto;
+            display: block; /* 消除图片下方的空白间隙 */
         }
         .image-placeholder {
             width: 100%;
@@ -87,6 +101,11 @@
             justify-content: center;
             color: white;
             font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .video-placeholder:hover {
+            background: #3d3247;
         }
         .team-grid {
             display: flex;
@@ -101,6 +120,10 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            transition: background 0.3s ease;
+        }
+        .team-member:hover {
+            background: #d8cde6;
         }
         .member-avatar {
             width: 40px;
@@ -111,6 +134,16 @@
             align-items: center;
             justify-content: center;
             color: white;
+            font-weight: bold;
+        }
+        .section-big-image {
+            width: 100%;
+            max-width: 100%; /* 关键修复：确保大图片不溢出 */
+            height: auto;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: block; /* 消除图片下方的空白间隙 */
         }
         footer {
             text-align: center;
@@ -118,6 +151,45 @@
             padding-top: 30px;
             border-top: 2px solid #eee;
             color: #666;
+        }
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 导航栏样式 */
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f5f0eb;
+            border-radius: 20px;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #4a3f5e;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: white;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .nav a:hover {
+            background: #b097c7;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .thought-box {
+            background: #f0f4f8;
+            border-left: 4px solid #6a9fd3;
+            padding: 15px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+            font-style: italic;
+            color: #3a5a7a;
+            width: 100%; /* 确保感想框不溢出 */
         }
     </style>
 </head>
@@ -129,39 +201,233 @@
             <p style="font-size: 1.3rem; color: #666;">想你所想 · 造你所想</p>
         </div>
 
-        <!-- 个人介绍 -->
-        <div class="intro-box">
-            <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
-                <div style="width: 100px; height: 100px; background: #b097c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
-                    😊
+        <!-- 导航栏 -->
+        <div class="nav">
+            <a href="#intro">个人简介</a>
+            <a href="#3dprint">3D打印与设计</a>
+            <a href="#soldering">电子焊接</a>
+            <a href="#embedded">嵌入式计算</a>
+            <a href="#midterm">中期项目</a>
+            <a href="#pcb">PCB设计</a>
+            <a href="#final">期末项目</a>
+        </div>
+
+        <!-- 个人简介 -->
+        <div id="intro" class="section">
+            <h2>👤 个人简介</h2>
+            <div class="intro-box">
+                <div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap;">
+                    <div style="width: 100px; height: 100px; background: #b097c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                        😊
+                    </div>
+                    <div>
+                        <h2 style="font-size: 2rem; margin-bottom: 5px;">李虹汶</h2>
+                        <p style="font-size: 1.2rem; color: #555;">计算机科学与技术专业</p>
+                        <p style="margin-top: 10px; max-width: 600px;">热爱创造，喜欢将代码转化为实实在在的物理产品。在这门课程中，我学习了3D打印、电子焊接、嵌入式开发和PCB设计等技能，从一个纯软件开发者逐渐成长为能够独立完成硬件项目的创客。</p>
+                    </div>
                 </div>
-                <div>
-                    <h2 style="font-size: 2rem; margin-bottom: 5px;">李虹汶</h2>
-                    <p style="font-size: 1.2rem; color: #555;">计算机科学与技术专业</p>
-                    <p style="margin-top: 10px; max-width: 600px;">一个普通学生做的记录网站</p>
+            </div>
+            
+            <div class="thought-box">
+                作为一名计算机专业的学生，我之前一直沉浸在代码的世界里。直到接触了这门"从代码到实物"的课程，我才发现原来代码可以拥有实体，可以变成我们生活中触手可及的东西。这种从虚拟到现实的转变，让我对技术有了全新的认识和热爱。
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎓 学习背景</h3>
+                    <p>计算机科学与技术专业大三学生，专注于软件开发和人工智能方向</p>
+                </div>
+                <div class="card">
+                    <h3>💻 技能树</h3>
+                    <p>C/C++、Arduino、3D建模、电子电路设计、PCB绘制</p>
+                </div>
+                <div class="card">
+                    <h3>🚀 兴趣爱好</h3>
+                    <p>绘画</p>
                 </div>
             </div>
         </div>
 
-        <!-- 课程过程 -->
-        <div class="section">
-            <img src="pic/Screenshot 2026-03-09 170250.png" style="width:100%; border-radius:16px;">
+        <!-- 3D打印与设计 -->
+        <div id="3dprint" class="section">
+            <h2>🖨️ 3D打印与设计</h2>
+            <img src="pic/Screenshot 2026-03-09 171331.png" alt="3D打印作品总览" class="section-big-image">
+            
+            <div class="thought-box">
+                第一次接触3D打印时，我被这种"凭空造物"的技术深深震撼了。看着自己在电脑上设计的模型一点点被打印出来，那种成就感是任何软件项目都无法比拟的。从一开始简单的几何形状，到后来复杂的戒指和校门模型，每一个作品都记录着我的成长。
+            </div>
+            
             <div class="card-grid">
                 <div class="card">
-                    <h3>🔧 未渲染完成图</h3>
-                    <img src="pic/Screenshot 2026-03-09 171331.png" style="width:100%; border-radius:16px;">
-                    <p>在一系列努力后的最终结果</p>
+                    <h3>💍 第一个3D建模作品：定制戒指</h3>
+                    <img src="pic/Screenshot 2026-03-09 170250.png" alt="第一个3D打印作品" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>我设计的第一个3D模型是一枚刻有自己名字的戒指。从学习Fusion 360的基本操作，到调整参数、添加纹理，再到最终的渲染效果，整个过程充满了探索的乐趣。</p>
                 </div>
                 <div class="card">
-                    <h3>🎬 渲染过程视频</h3>
-                    <div class="video-placeholder">▶ 视频记录</div>
-                    <p>渲染的短视频记录</p>
+                    <h3>🏛️ 校门模型</h3>
+                    <img src="pic/微信图片_20260326161957_44_85.png" alt="复杂模型设计" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>为了庆祝学校130周年校庆，我打印了这个西南交大校门模型。这个项目让我学会了如何处理复杂的几何结构和精细的细节，也让我对3D打印的精度有了更深入的了解。</p>
                 </div>
                 <div class="card">
-                    <h3>💡 致命错误</h3>
-                    <img src="pic/Screenshot 2026-03-09 173656.png" style="width:100%; border-radius:16px;">
-                    <p>开始无法解决凸雕在内测的问题，试图镂空设计</p>
+                    <h3>✅ 打印完成作品</h3>
+                    <img src="pic/微信图片_20260326171044_47_85.jpg" alt="打印完成作品" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>当我从打印机上取下这个校门模型时，还是非常感慨的。虽然打印过程中遇到了一些翘曲和支撑去除的问题，但最终的成品让我觉得所有的努力都是值得的。</p>
                 </div>
+            </div>
+            
+            <div class="thought-box">
+                3D打印教会了我耐心和细致。一个看似简单的模型，可能需要多次调整参数才能打印成功。有时候一个小小的错误，就会导致几个小时的打印失败。但正是这些失败，让我学会了如何分析问题、解决问题，也让我更加珍惜每一个成功的作品。
+            </div>
+        </div>
+
+        <!-- 电子焊接 -->
+        <div id="soldering" class="section">
+            <h2>🔌 电子焊接</h2>
+            <img src="pic/微信图片_20260530163355_443_85.jpg" alt="电子焊接工具" class="section-big-image">
+            <img src="pic/微信图片_20260530163656_448_85.jpg" alt="电子焊接作品" class="section-big-image">
+            
+            <div class="thought-box">
+                电子焊接是我在这门课程中遇到的第一个真正的挑战。第一次拿起电烙铁时，我的手一直在无法稳住，焊出来的焊点要么是虚焊，要么是连锡。但经过反复练习，我逐渐掌握了焊接的技巧。
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🛠️ 焊接工具与准备</h3>
+                    <p>工欲善其事，必先利其器。一套好的焊接工具是成功的一半。我使用的是恒温电烙铁，配合焊锡丝、助焊剂和吸锡器，能够完成大部分电子元件的焊接工作。</p>
+                </div>
+                <div class="card">
+                    <h3>📚 焊接技巧学习</h3>
+                    <p>焊接的关键在于温度和时间的控制。一个好的焊点应该是光亮、圆润、牢固的。我通过观看教学视频和反复练习，逐渐掌握了直插元件和贴片元件的焊接方法。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 嵌入式计算 -->
+        <div id="embedded" class="section">
+            <h2>💾 嵌入式计算</h2>
+            <img src="pic/屏幕截图 2026-05-30 163941.png"  class="section-big-image">
+            
+            <div class="thought-box">
+                嵌入式计算是连接软件和硬件的桥梁。通过Arduino开发板，我可以用熟悉的C++语言来控制各种电子元件，实现各种有趣的功能。从简单的LED控制，到复杂的WiFi通信，嵌入式开发让我看到了无限的可能性。
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🤖 Arduino入门</h3>
+                    <p>我从最基础的Blink程序开始学习Arduino，逐渐掌握了数字输入输出、模拟输入、PWM输出等基本功能。我还学习了如何使用各种传感器</p>
+                </div>
+                <div class="card">
+                    <h3>📱 WiFi控制与手机交互</h3>
+                    <p>通过ESP32miniWiFi模块，我实现了Arduino与手机的通信。我们开发了一个简单的手机控制界面，可以通过WiFi远程控制舵机的转动。这为我后来的中期项目打下了坚实的基础。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中期项目 -->
+        <div id="midterm" class="section">
+            <h2>🌱 中期创客项目</h2>
+            <img src="pic/IMG_20260530_164939.jpg" alt="中期项目总览" class="section-big-image">
+            
+            <div class="thought-box">
+                中期项目是对我前半学期学习成果的一次全面检验。我和我的团队选择了制作一个WiFi智能控制的蛇形小夜灯。这个项目整合了3D打印、电子焊接和嵌入式开发等多项技能，让我真正体验到了从设计到制作再到调试的完整产品开发流程。
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>📦 项目名称：蛇形小夜灯</h3>
+                    <img src="pic/IMG_20260530_164939.jpg" alt="中期项目实物图" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>一个集成了WiFi智能控制和LED照明的小夜灯。它采用了独特的蛇形设计，既实用又美观。用户可以通过手机APP远程控制灯光的开关、亮度和颜色。</p>
+                </div>
+                <div class="card">
+                    <h3>📱 手机控制演示</h3>
+                    <img src="pic/微信图片_20260530164431_450_85.jpg" alt="控制前状态" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>这是控制前小夜灯的状态，灯光处于关闭状态。</p>
+                </div>
+                <div class="card">
+                    <h3>📱 手机控制演示</h3>
+                    <img src="pic/微信图片_20260530164433_451_85.jpg" alt="控制后状态" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>通过网页点击开关按钮，小夜灯立即点亮。我们还实现了亮度调节和定时开关功能，让用户可以根据自己的需求进行设置。</p>
+                </div>
+            </div>
+            
+            <div class="thought-box">
+                团队合作是这个项目成功的关键。我们三个人分工明确，互相帮助，共同解决了遇到的各种问题。在这个过程中，我不仅学到了技术知识，还学会了如何与他人有效沟通和协作。这对我未来的职业发展有着重要的意义。
+            </div>
+            
+            <h3 style="margin: 30px 0 15px;">👥 团队成员</h3>
+            <div class="team-grid">
+                <div class="team-member"><span class="member-avatar">李</span> 李虹汶· 电路设计/焊接</div>
+                <div class="team-member"><span class="member-avatar">何</span> 何俊华 · 3D建模/打印</div>
+                <div class="team-member"><span class="member-avatar">罗</span> 罗一航 · 嵌入式开发/手机控制</div>
+            </div>
+        </div>
+
+        <!-- PCB设计 -->
+        <div id="pcb" class="section">
+            <h2>🛠️ PCB设计</h2>
+            <img src="pic/微信图片_20260516234857_336_85.png" alt="PCB设计作品总览" class="section-big-image">
+            
+            <div class="thought-box">
+                PCB设计是硬件开发的核心技能之一。在学习PCB设计之前，我一直使用面包板来搭建电路，但面包板电路不仅不稳定，而且体积大、不美观。通过学习PCB设计，我可以将电路设计成专业的电路板，让我的作品更加精致和可靠。
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>📐 原理图设计</h3>
+                    <img src="pic/微信图片_20260516234854_335_85.png" alt="原理图设计" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>PCB设计的第一步是绘制电路原理图。我使用软件进行原理图设计，学习了如何放置元件、连接线路、添加标注和生成网表。原理图是整个PCB设计的基础，必须准确无误。</p>
+                </div>
+                <div class="card">
+                    <h3>🖥️ PCB布局布线</h3>
+                    <img src="pic/微信图片_20260516234857_336_85.png" alt="PCB布局布线" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>布局布线是PCB设计中最具挑战性的部分。我学习了PCB布局的基本原则，包括电源走线、信号完整性和EMC设计。合理的布局布线不仅能保证电路的正常工作，还能提高电路的稳定性和抗干扰能力。</p>
+                </div>
+                <div class="card">
+                    <h3>🎓 校庆主题PCB</h3>
+                    <img src="pic/origin.png" alt="校庆主题PCB" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>为了庆祝学校130周年校庆，我设计了这个校庆主题的PCB。我在校徽和文字部分添加了丝印，让整个电路板更加美观和有纪念意义。这是我完成的第一块完整的PCB设计。</p>
+                </div>
+            </div>
+            
+            <div class="thought-box">
+                PCB设计是一门艺术，也是一门科学。它需要我们既有严谨的逻辑思维，又有一定的审美能力。每一条走线的宽度、每一个过孔的位置、每一个元件的摆放，都需要经过仔细的考虑。虽然学习过程很辛苦，但当你拿到自己设计的电路板时，那种成就感是无与伦比的。
+            </div>
+        </div>
+
+        <!-- 期末项目 - 国际象棋计时器（完全重写） -->
+        <div id="final" class="section">
+            <h2>✨ 期末创新项目</h2>
+            <img src="pic/国际象棋计时器总览.jpg" alt="国际象棋计时器总览" class="section-big-image">
+            
+            <div class="thought-box">
+                期末项目是这门课程的终极挑战。我们五人团队决定制作一个专业级的国际象棋计时器，这是一个将本学期学到的所有技能——PCB设计、电子焊接、嵌入式编程和3D打印完美融合的项目。通过这个项目，我真正实现了从"代码"到"实物"的完整闭环。
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>♟️ 项目名称：国际象棋计时器</h3>
+                    <img src="pic/国际象棋计时器成品.jpg" alt="国际象棋计时器最终成品" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>一款符合国际棋联标准的专业国际象棋计时器，支持标准计时、费舍尔加时制、延时制和读秒制四种主流比赛模式。采用经典的双屏独立显示设计，配备三个物理按键，操作简单直观，适合从入门到专业的所有棋手使用。</p>
+                </div>
+                <div class="card">
+                    <h3>🔧 技术亮点</h3>
+                    <img src="pic/国际象棋计时器技术亮点.jpg" alt="国际象棋计时器技术亮点" style="width:100%; border-radius:16px; margin:15px 0;">
+                    <p>采用STM32F103C8T6微控制器作为核心，配备两个0.96寸OLED显示屏实现独立计时。我们自主设计了完整的PCB电路板，使用3D打印制作了一体化外壳。软件上实现了毫秒级精确计时、低功耗休眠和参数永久保存功能。</p>
+                </div>
+                <div class="card">
+                    <h3>🎥 完整演示视频</h3>
+                    <div class="video-placeholder">▶ 点击播放完整演示</div>
+                    <p>展示了计时器的全部功能：包括模式选择、自定义时间设置、比赛过程中的计时切换、自动加时功能，以及暂停、继续和重置操作。演示了在快棋、慢棋和闪电战等不同比赛场景下的使用效果。</p>
+                </div>
+            </div>
+
+            <h3 style="margin: 30px 0 15px;">🌟 期末团队</h3>
+            <div class="team-grid">
+                <div class="team-member"><span class="member-avatar">李</span> 李虹汶 · 嵌入式编程/逻辑设计</div>
+                <div class="team-member"><span class="member-avatar">何</span> 何俊华 · 3D建模/外壳设计</div>
+                <div class="team-member"><span class="member-avatar">李</span> 李成加 · PCB设计/电路焊接</div>
+                <div class="team-member"><span class="member-avatar">罗</span> 罗一航 · 功能测试/用户体验</div>
+                <div class="team-member"><span class="member-avatar">李</span> 李纪彤 · UI设计/文档整理</div>
             </div>
         </div>
 
@@ -169,63 +435,22 @@
         <div class="section">
             <h2>💭 课程总结</h2>
             <div style="background: #f5f0eb; border-radius: 24px; padding: 30px;">
-                <p style="font-size: 1.2rem;">写下你这门课最大的收获、遇到的挑战、以及未来的计划。</p>
-                <p style="margin-top: 20px;">比如：学会了3D打印、第一次用Arduino、团队协作的重要性等等。</p>
-            </div>
-        </div>
-
-        <!-- 中期项目 -->
-        <div class="section">
-            <h2>🌱 中期创客项目</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>项目名称</h3>
-                    <div class="image-placeholder">📷 实物图</div>
-                    <p>简单描述这个项目是做什么的</p>
-                </div>
-                <div class="card">
-                    <h3>演示视频</h3>
-                    <div class="video-placeholder">🎥 点击播放</div>
-                    <p>项目运行效果视频</p>
-                </div>
+                <p style="font-size: 1.2rem; margin-bottom: 20px;">这门"从代码到实物"的课程让我收获颇丰，彻底改变了我对计算机科学的理解。</p>
+                <p style="margin-bottom: 15px;"><strong>最大的收获：</strong>我学会了如何将抽象的代码转化为实实在在的物理产品。从3D建模到打印，从电子焊接到嵌入式编程，从PCB设计到系统集成，我掌握了一整套完整的创客技能。更重要的是，我学会了如何思考问题、解决问题，如何将一个想法变成现实。</p>
+                <p style="margin-bottom: 15px;"><strong>遇到的挑战：</strong>在项目过程中，我遇到了很多困难，比如3D打印的翘曲问题、电路的干扰问题、程序的bug等等。但通过不断尝试和团队合作，我们最终都克服了这些挑战。每一次失败都让我学到了更多，每一次成功都让我更加自信。</p>
+                <p style="margin-bottom: 15px;"><strong>团队合作的重要性：</strong>在这门课程中，我深刻体会到了团队合作的力量。一个复杂的项目，单靠一个人的力量是很难完成的。只有团队成员之间互相帮助、互相支持，才能高效地完成任务。</p>
+                <p><strong>未来的计划：</strong>我将继续深入学习嵌入式系统和人工智能技术，希望能够开发出更多有意义的智能硬件产品，用技术改变生活。我也希望能够加入更多的创客社区，与其他志同道合的人交流学习，共同创造更多美好的事物。</p>
             </div>
             
-            <h3 style="margin: 30px 0 15px;">👥 团队成员</h3>
-            <div class="team-grid">
-                <div class="team-member"><span class="member-avatar">张</span> 张三 · 编程</div>
-                <div class="team-member"><span class="member-avatar">李</span> 李四 · 结构</div>
-                <div class="team-member"><span class="member-avatar">王</span> 王五 · 电路</div>
-            </div>
-        </div>
-
-        <!-- 期末项目 -->
-        <div class="section">
-            <h2>✨ 期末创新项目</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>项目名称</h3>
-                    <div class="image-placeholder">📷 最终成品</div>
-                    <p>项目亮点和创新点</p>
-                </div>
-                <div class="card">
-                    <h3>演示视频</h3>
-                    <div class="video-placeholder">🎥 完整演示</div>
-                    <p>期末展示视频</p>
-                </div>
-            </div>
-
-            <h3 style="margin: 30px 0 15px;">🌟 期末团队</h3>
-            <div class="team-grid">
-                <div class="team-member"><span class="member-avatar">陈</span> 陈一 · 算法</div>
-                <div class="team-member"><span class="member-avatar">刘</span> 刘二 · 硬件</div>
-                <div class="team-member"><span class="member-avatar">杨</span> 杨三 · 设计</div>
-                <div class="team-member"><span class="member-avatar">赵</span> 赵四 · 文档</div>
+            <div class="thought-box" style="margin-top: 30px;">
+                这门课程结束了，但我的创客之路才刚刚开始。我相信，只要保持对创造的热爱和对技术的追求，我一定能够做出更多有价值的作品，让代码在现实世界中绽放出更加绚丽的光彩。
             </div>
         </div>
 
         <!-- 底部 -->
         <footer>
-            <p>© 2025 你的名字 · 学习记录weblog</p>
+            <p>© 2026 李虹汶 · 从代码到实物学习记录</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">计算机科学与技术专业 · 创客课程作业</p>
         </footer>
     </div>
 </body>
